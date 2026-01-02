@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Gaming Setup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',Arial,sans-serif;
+  background:radial-gradient(circle at top,#1a0033,#000);
+  color:#fff;
+}
+
+/* Header */
+header{
+  padding:50px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#7a00ff,#00e5ff);
+  box-shadow:0 0 30px rgba(0,229,255,.6);
+}
+header h1{font-size:42px;margin:0;}
+header p{opacity:.9;margin-top:10px;}
+
+/* Tabs */
+.tabs{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  padding:20px;
+  flex-wrap:wrap;
+}
+.tab-btn{
+  background:#0f0f1f;
+  color:#00e5ff;
+  border:1px solid #00e5ff;
+  padding:10px 20px;
+  border-radius:20px;
+  cursor:pointer;
+}
+.tab-btn.active,.tab-btn:hover{
+  background:#00e5ff;
+  color:#000;
+  box-shadow:0 0 15px #00e5ff;
+}
+
+/* Sections */
+section{
+  max-width:1100px;
+  margin:auto;
+  padding:30px;
+  display:none;
+}
+section.active{display:block;}
+
+/* Cards */
+.card,.image-card{
+  background:#0f0f1f;
+  padding:20px;
+  border-radius:16px;
+  margin-bottom:25px;
+  box-shadow:0 0 20px rgba(0,229,255,.25);
+}
+
+.image-card img{
+  width:100%;
+  max-height:520px;
+  object-fit:cover;
+  border-radius:12px;
+  box-shadow:0 0 25px rgba(0,229,255,.6);
+}
+
+h2{color:#00e5ff;margin-top:0}
+
+/* Rating */
+.rating{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  font-size:36px;
+}
+.rating span{color:#444;cursor:pointer;}
+.rating span.active{color:gold;text-shadow:0 0 10px gold;}
+.rating-text{text-align:center;margin-top:10px;}
+
+/* HUD */
+.hud{display:grid;gap:15px;}
+.hud-row{display:flex;align-items:center;gap:15px;}
+.hud-label{min-width:90px;font-weight:bold;}
+.hud-bar{
+  flex:1;height:14px;background:#222;border-radius:20px;overflow:hidden;
+}
+.hud-fill{
+  height:100%;width:0;
+  background:linear-gradient(90deg,#00e5ff,#7a00ff);
+  transition:width 1.6s ease;
+}
+
+/* FPS */
+.fps-box{text-align:center;margin-top:15px;}
+.fps-number{
+  font-size:36px;font-weight:bold;
+  color:#00e5ff;text-shadow:0 0 10px #00e5ff;
+}
+
+/* Benchmark */
+.benchmark-box{text-align:center;}
+.progress{
+  height:14px;background:#222;border-radius:20px;overflow:hidden;margin-top:10px;
+}
+.progress-fill{
+  height:100%;width:0;
+  background:linear-gradient(90deg,#00e5ff,#7a00ff);
+}
+.score{
+  font-size:32px;color:#00e5ff;font-weight:bold;margin-top:10px;
+}
+
+/* Footer */
+footer{text-align:center;padding:25px;color:#aaa;border-top:1px solid #222;}
+
+@media(max-width:768px){
+  header h1{font-size:32px;}
+  section{padding:20px 15px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎮 My Gaming Setup</h1>
+  <p>RGB • Power • Performance</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="openTab(event,'setup')">Setup</button>
+  <button class="tab-btn" onclick="openTab(event,'games')">Recommended Games</button>
+  <button class="tab-btn" onclick="openTab(event,'free')">Fun Free Games</button>
+</div>
+
+<!-- SETUP TAB -->
+<section id="setup" class="active">
+
+  <div class="image-card">
+    <h2>📸 My Real Setup</h2>
+    <img src="setup.jpg" alt="My Gaming Setup">
+  </div>
+
+  <div class="card">
+    <h2>⭐ Rate My Setup</h2>
+    <div class="rating" id="rating">
+      <span data-star="1">★</span>
+      <span data-star="2">★</span>
+      <span data-star="3">★</span>
+      <span data-star="4">★</span>
+      <span data-star="5">★</span>
+    </div>
+    <div class="rating-text" id="ratingText">Click to rate ⭐</div>
+  </div>
+
+  <!-- HUD -->
+  <div class="card" id="hudCard">
+    <h2>🎮 Setup Stats (HUD)</h2>
+    <div class="hud">
+      <div class="hud-row"><div class="hud-label">CPU</div><div class="hud-bar"><div class="hud-fill" data-fill="85%"></div></div></div>
+      <div class="hud-row"><div class="hud-label">GPU</div><div class="hud-bar"><div class="hud-fill" data-fill="75%"></div></div></div>
+      <div class="hud-row"><div class="hud-label">RAM</div><div class="hud-bar"><div class="hud-fill" data-fill="100%"></div></div></div>
+    </div>
+    <div class="fps-box">FPS: <span class="fps-number" id="fps">0</span></div>
+  </div>
+
+  <!-- PC SPECS -->
+  <div class="card">
+    <h2>💻 PC Specs</h2>
+    <p>CPU: Ryzen 7</p>
+    <p>GPU: GTX 1660 Ti</p>
+    <p>RAM: 32GB</p>
+    <p>Storage: SSD</p>
+  </div>
+
+  <div class="card">
+    <h2>🖥 Monitor</h2>
+    <p>Samsung G5 • 2560×1440 • 144Hz</p>
+  </div>
+
+  <div class="card">
+    <h2>🎮 Consoles</h2>
+    <p>Xbox Series S</p>
+    <p>Nintendo Switch OLED</p>
+  </div>
+
+  <!-- BENCHMARK -->
+  <div class="card benchmark-box">
+    <h2>🧪 Benchmark Mode</h2>
+    <p>Real browser FPS benchmark</p>
+    <button onclick="startBenchmark()">▶ Start Benchmark</button>
+    <div class="progress"><div class="progress-fill" id="benchProgress"></div></div>
+    <div id="benchResult">Waiting…</div>
+  </div>
+
+</section>
+
+<section id="games">
+  <div class="card">
+    <h2>🔥 Recommended Games</h2>
+    <p>Fortnite</p>
+    <p>Roblox</p>
+    <p>GTA V</p>
+    <p>Life is Strange 2</p>
+    <p>Mario Kart 8 Deluxe</p>
+    <p>Nintendo Switch Sports</p>
+  </div>
+</section>
+
+<section id="free">
+  <div class="card">
+    <h2>🆓 Fun Free Games</h2>
+    <p>Fortnite</p>
+    <p>Roblox</p>
+    <p>Rocket League</p>
+    <p>Warzone</p>
+    <p>Genshin Impact</p>
+    <p>Fall Guys</p>
+    <p>Brawlhalla</p>
+  </div>
+</section>
+
+<footer>© 2026 • My Gaming Setup</footer>
+
+<script>
+/* Tabs */
+function openTab(ev,id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  ev.currentTarget.classList.add("active");
+}
+
+/* Rating */
+const stars=document.querySelectorAll("#rating span");
+const ratingText=document.getElementById("ratingText");
+function setRating(v){
+  stars.forEach(s=>s.classList.toggle("active",s.dataset.star<=v));
+  ratingText.textContent=`You rated this ${v}/5 ⭐`;
+  localStorage.setItem("setupRating",v);
+}
+stars.forEach(s=>s.onclick=()=>setRating(s.dataset.star));
+const saved=localStorage.getItem("setupRating");
+if(saved)setRating(saved);
+
+/* HUD + FPS */
+const hudCard=document.getElementById("hudCard");
+const bars=document.querySelectorAll(".hud-fill");
+const fpsEl=document.getElementById("fps");
+let hudPlayed=false;
+
+function animateFPS(target){
+  let v=0;
+  const i=setInterval(()=>{
+    v+=target/60;
+    if(v>=target){v=target;clearInterval(i);}
+    fpsEl.textContent=Math.round(v);
+  },20);
+}
+
+new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting && !hudPlayed){
+    hudPlayed=true;
+    bars.forEach(b=>b.style.width=b.dataset.fill);
+    animateFPS(300); // your Fortnite FPS
+  }
+},{threshold:.4}).observe(hudCard);
+
+/* BENCHMARK */
+let frames=0,start=0,running=false;
+const duration=5000;
+function startBenchmark(){
+  frames=0;
+  start=performance.now();
+  running=true;
+  document.getElementById("benchResult").textContent="Running benchmark…";
+  document.getElementById("benchProgress").style.width="0%";
+  requestAnimationFrame(loop);
+}
+function loop(){
+  if(!running)return;
+  frames++;
+  const now=performance.now();
+  const elapsed=now-start;
+  document.getElementById("benchProgress").style.width=Math.min(elapsed/duration*100,100)+"%";
+  if(elapsed<duration){
+    requestAnimationFrame(loop);
+  }else{
+    running=false;
+    const fps=Math.round(frames/elapsed*1000);
+    const score=Math.round(fps*10);
+    document.getElementById("benchResult").innerHTML=
+      `Average FPS: <b>${fps}</b><div class="score">Score: ${score}</div>`;
+  }
+}
+</script>
+
+</body>
+</html>
